@@ -1,4 +1,4 @@
-import express from 'express';
+import express, { Request, Response } from 'express';
 import cors from 'cors';
 import dotenv from 'dotenv';
 import { initializeDatabase } from './db/init';
@@ -24,7 +24,7 @@ app.use('/api/bookings', bookingRoutes);
 app.use('/api/promo', promoRoutes);
 
 // Health check
-app.get('/api/health', (req, res) => {
+app.get('/api/health', (req: Request, res: Response) => {
   res.json({ status: 'ok', message: 'BookIt API is running' });
 });
 
